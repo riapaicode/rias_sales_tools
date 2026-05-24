@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sales Command Center</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-screen text-slate-800">
+
+<!-- NAV -->
+<nav class="bg-white border-b border-slate-200 px-6 py-3 flex items-center justify-between sticky top-0 z-40 shadow-sm">
+  <div class="flex items-center gap-3">
+    <div id="nav-logo" class="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center font-bold text-white text-sm overflow-hidden flex-shrink-0">
+      <span id="nav-initials">SC</span>
+      <img id="nav-avatar-img" class="hidden w-full h-full object-cover" src="" alt="">
+    </div>
+    <div>
+      <h1 class="text-slate-900 font-semibold text-base leading-tight" id="site-title">Sales Command Center</h1>
+      <p class="text-slate-400 text-xs" id="today-date"></p>
+    </div>
+  </div>
+  <div class="flex items-center gap-2">
+    <button onclick="openProfile()" id="profile-btn"
+      class="w-8 h-8 rounded-full bg-blue-600 flex items-center justify-center overflow-hidden hover:ring-2 hover:ring-blue-400 hover:ring-offset-1 transition-all flex-shrink-0"
+      title="Edit Profile">
+      <span id="profile-btn-initials" class="text-white text-xs font-bold">?</span>
+      <img id="profile-btn-img" class="hidden w-full h-full object-cover" src="" alt="">
+    </button>
+  </div>
+</nav>
+
+<!-- SIDEBAR -->
+<div id="sidebar"
+  class="fixed left-0 z-30 flex flex-col items-center py-3 gap-1 bg-white border-r border-slate-200"
+  style="top: 57px; bottom: 0; width: 56px;"></div>
+
+<!-- MAIN CONTENT -->
+<div class="pl-14">
+  <div class="p-8 max-w-5xl">
+
+    <!-- Welcome -->
+    <div class="mb-8">
+      <p id="greeting" class="text-slate-400 text-sm mb-1"></p>
+      <h2 class="text-2xl font-bold text-slate-900">Your Sales Hub</h2>
+      <p class="text-slate-400 text-sm mt-1">Add and remove tools to match your sales flow.</p>
+    </div>
+
+    <!-- Active Features -->
+    <section class="mb-10">
+      <h3 class="text-slate-500 text-xs font-semibold uppercase tracking-widest mb-4">Active Features</h3>
+      <div id="active-features"
+        class="grid gap-4"
+        style="grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));"></div>
+    </section>
+
+    <!-- Feature Library -->
+    <section id="library-section">
+      <div class="flex items-center gap-3 mb-4">
+        <h3 class="text-slate-500 text-xs font-semibold uppercase tracking-widest">Feature Library</h3>
+        <span class="bg-slate-100 text-slate-400 text-xs px-2 py-0.5 rounded-full">More coming soon</span>
+      </div>
+      <div id="library-features" class="space-y-2"></div>
+    </section>
+
+  </div>
+</div>
+
+<!-- PROFILE MODAL -->
+<div id="profile-modal" class="fixed inset-0 z-50 hidden modal-overlay bg-black/30 items-center justify-center p-4">
+  <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-md fade-in shadow-2xl">
+    <div class="flex items-center justify-between p-6 border-b border-slate-100">
+      <h2 class="text-slate-900 font-semibold text-lg">My Profile</h2>
+      <button onclick="closeProfile()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">×</button>
+    </div>
+    <div class="p-6 space-y-6">
+      <div class="flex flex-col items-center gap-3">
+        <div class="relative group cursor-pointer" onclick="document.getElementById('avatar-input').click()">
+          <div id="avatar-preview"
+            class="w-24 h-24 rounded-full bg-blue-600 flex items-center justify-center overflow-hidden ring-4 ring-blue-100 group-hover:ring-blue-300 transition-all">
+            <span id="avatar-preview-initials" class="text-white text-2xl font-bold">?</span>
+            <img id="avatar-preview-img" class="hidden w-full h-full object-cover" src="" alt="">
+          </div>
+          <div class="absolute inset-0 rounded-full bg-black/30 opacity-0 group-hover:opacity-100 transition-all flex items-center justify-center">
+            <span class="text-white text-xs font-medium">Change</span>
+          </div>
+        </div>
+        <input type="file" id="avatar-input" accept="image/*" class="hidden" onchange="handleAvatarUpload(event)">
+        <div class="flex gap-2">
+          <button onclick="document.getElementById('avatar-input').click()"
+            class="text-blue-600 hover:text-blue-800 text-xs px-3 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 border border-blue-200 transition-all">
+            📷 Upload Photo
+          </button>
+          <button onclick="removeAvatar()"
+            class="text-slate-500 hover:text-red-600 text-xs px-3 py-1.5 rounded-lg bg-slate-50 hover:bg-red-50 border border-slate-200 hover:border-red-200 transition-all">
+            Remove
+          </button>
+        </div>
+        <p class="text-slate-400 text-xs">JPG, PNG or GIF · shown in the nav bar</p>
+      </div>
+      <div>
+        <label class="block text-slate-600 text-xs font-medium mb-1.5">Your Name</label>
+        <input id="profile-name" type="text" placeholder="e.g. Ria Pai"
+          class="w-full bg-white border border-slate-200 text-slate-800 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-blue-400 placeholder-slate-400">
+        <p class="text-slate-400 text-xs mt-1">Used as your initials in the nav when no photo is set</p>
+      </div>
+      <div>
+        <label class="block text-slate-600 text-xs font-medium mb-1.5">Site Name</label>
+        <input id="profile-site-title" type="text" placeholder="e.g. Ria's Sales Hub"
+          class="w-full bg-white border border-slate-200 text-slate-800 text-sm rounded-lg px-3 py-2 focus:outline-none focus:border-blue-400 placeholder-slate-400">
+        <p class="text-slate-400 text-xs mt-1">Replaces "Sales Command Center" in the top nav</p>
+      </div>
+    </div>
+    <div class="flex justify-end gap-3 px-6 pb-6">
+      <button onclick="closeProfile()" class="px-4 py-2 text-slate-500 hover:text-slate-800 text-sm rounded-lg hover:bg-slate-100 transition-all">Cancel</button>
+      <button onclick="saveProfile()" class="px-6 py-2 bg-blue-600 hover:bg-blue-500 text-white text-sm rounded-lg font-medium transition-all shadow-sm">Save Profile</button>
+    </div>
+  </div>
+</div>
+
+<script src="shared.js"></script>
+<script src="hub.js"></script>
+</body>
+</html>

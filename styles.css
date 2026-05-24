@@ -1,0 +1,85 @@
+/* ── Base ─────────────────────────────────────────────────── */
+* { font-family: 'Inter', system-ui, sans-serif; }
+body { background: #f8fafc; }
+
+/* ── Scrollbar ───────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+
+/* ── Table rows ──────────────────────────────────────────── */
+.account-row:hover { background: #f0f7ff; }
+.account-row.selected-row { background: #eff6ff; }
+
+/* ── Tier badges (light) ─────────────────────────────────── */
+.tier-1 { background: #fef3c7; color: #92400e; border: 1px solid #fbbf24; }
+.tier-2 { background: #dbeafe; color: #1d4ed8; border: 1px solid #93c5fd; }
+.tier-3 { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+
+/* ── Status badges (light) ───────────────────────────────── */
+.s-none     { background: #f1f5f9; color: #64748b; }
+.s-research { background: #f5f3ff; color: #6d28d9; }
+.s-prog     { background: #dbeafe; color: #1d4ed8; }
+.s-active   { background: #dcfce7; color: #166534; }
+.s-nurture  { background: #fef3c7; color: #92400e; }
+.s-dropped  { background: #fee2e2; color: #991b1b; }
+
+/* ── Modals ──────────────────────────────────────────────── */
+.modal-overlay { backdrop-filter: blur(4px); }
+
+/* ── Animations ──────────────────────────────────────────── */
+.fade-in { animation: fi .18s ease-out; }
+@keyframes fi {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .4; } }
+.pulse { animation: pulse 2s infinite; }
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(12px); }
+  to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+#bulk-bar:not(.hidden) { animation: slideUp .2s ease-out; }
+
+/* ── Chips ───────────────────────────────────────────────── */
+.play-chip {
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  white-space: nowrap;
+  border-width: 1px;
+}
+.tech-chip {
+  font-size: 11px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #f1f5f9;
+  color: #64748b;
+  border: 1px solid #cbd5e1;
+  white-space: nowrap;
+}
+
+/* ── Sort arrows ─────────────────────────────────────────── */
+.sort-arrow { opacity: .35; }
+.sort-arrow.active { opacity: 1; color: #3b82f6; }
+
+/* ── Text clamping ───────────────────────────────────────── */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── App Sidebar ─────────────────────────────────────────── */
+.sidebar-icon {
+  width: 40px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; font-size: 18px;
+  text-decoration: none; color: inherit;
+  transition: background .15s; cursor: pointer; flex-shrink: 0;
+}
+.sidebar-icon:hover  { background: #f1f5f9; }
+.sidebar-icon.active { background: #eff6ff; box-shadow: inset 0 0 0 1.5px #bfdbfe; }
